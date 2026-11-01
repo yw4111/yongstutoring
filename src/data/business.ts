@@ -21,6 +21,8 @@ export const business = {
     // University applications (Imperial EFDS) — see /university-applications/efds/
     advice: 50, // personal statement feedback & general advice, per hour
     mockInterview: 60, // one hour mock interview session
+    // Medicine interview preparation — see /university-applications/medicine/
+    medicineInterview: 50, // per hour
     currency: 'GBP',
     currencySymbol: '£',
   },

@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import { business } from '../../data/business';
+import type { Faq } from '../../data/faqs';
+import { faqSchema, qaPageSchema } from '../../lib/schema';
+import { withBase } from '../../lib/paths';
+
+const { currencySymbol, medicineInterview, currency } = business.rates;
+const rate = `${currencySymbol}${medicineInterview}`;
+
+const faqs: Faq[] = [
+  {
+    question: 'How much is medicine interview preparation?',
+    answer: `Medicine interview preparation is ${rate} an hour, one to one and online.`,
+  },
+  {
+    question: 'Do you cover multiple mini interviews (MMI)?',
+    answer:
+      'Yes. Sessions cover the common formats, including multiple mini interviews, panel interviews and Oxbridge style interviews, with mock interviews and feedback.',
+  },
+  {
+    question: 'Who runs the sessions?',
+    answer:
+      'Sessions are run by our tutors who study Medicine at the University of Cambridge. Both went through medical school interviews recently and held offers from several medical schools.',
+  },
+  {
+    question: 'Can I book sessions regularly?',
+    answer:
+      'Yes. Sessions can be one off or recurring, and many students book regular practice in the run up to their interviews so each session builds on the last.',
+  },
+  {
+    question: 'How do I book?',
+    answer: `There is no online booking. Message ${business.phoneDisplay} on WhatsApp with the universities you are interviewing at and your interview dates, and we will find a time that works.`,
+  },
+];
+
+const pageUrl = `${business.url}/university-applications/medicine/`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: 'Medical school interview preparation',
+    serviceType: 'Medical school interview preparation',
+    description:
+      'One to one online medical school interview preparation, including MMI, panel and Oxbridge style mock interviews with feedback, from Cambridge medicine students.',
+    url: pageUrl,
+    provider: { '@id': `${business.url}/#business` },
+    areaServed: business.areaServed.map((name) => ({ '@type': 'AdministrativeArea', name })),
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'Medicine interview preparation',
+        price: medicineInterview,
+        priceCurrency: currency,
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: medicineInterview, priceCurrency: currency, unitText: 'hour' },
+      },
+    ],
+  },
+  faqSchema(faqs),
+  qaPageSchema(faqs),
+];
+---
+
+<BaseLayout
+  title="Medicine Interview Preparation | Yong's Tutoring"
+  description={`Medical school interview preparation for ${rate}/hr: MMI, panel and Oxbridge style mock interviews with feedback, one to one and online, from Cambridge medicine students.`}
+  path="/university-applications/medicine/"
+  schema={schema}
+>
+  <section class="section section--petrol">
+    <div class="wrap">
+      <span class="eyebrow">University applications</span>
+      <h1>Medicine interview preparation</h1>
+      <p class="lede" style="color: var(--stone);">
+        Mock interviews and feedback for medical school applicants, covering MMI,
+        panel and Oxbridge style interviews, from current Cambridge medicine
+        students. {rate} an hour, one to one and online.
+      </p>
+      <div class="med-actions">
+        <a class="btn btn--primary" href={business.whatsappHref}>Book on WhatsApp</a>
+        <a class="btn btn--ghost" href={`mailto:${business.email}`}>Email us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="wrap med-body">
+      <div class="med-main">
+        <h2>Who runs the sessions</h2>
+        <p>
+          Sessions are run by <a href={withBase('/tutors/ryan/')}>Ryan</a> and <a href={withBase('/tutors/shria/')}>Shria</a>,
+          who both study Medicine at
+          the University of Cambridge. Both scored in the top 10% of the UCAT and
+          held offers from several medical schools, so they have been through
+          medical school interviews recently themselves.
+        </p>
+
+        <h2>What sessions cover</h2>
+        <ul class="ticklist">
+          <li>How medical school interviews work, including MMI and panel formats</li>
+          <li>Ethics, empathy and motivation questions</li>
+          <li>Reflecting on work experience and talking about your personal statement</li>
+          <li>Structuring clear answers under time pressure</li>
+          <li>Mock interviews with detailed feedback after each answer</li>
+        </ul>
+        <p>
+          Sessions can be one off or recurring, and many students book regular
+          practice in the run up to their interviews.
+        </p>
+      </div>
+
+      <aside class="med-side">
+        <div class="schedule">
+          <div class="schedule__head">
+            <span>Medicine interviews</span>
+            <span>At a glance</span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">Formats</span>
+            <span class="schedule__value">MMI, panel and Oxbridge</span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">Tutors</span>
+            <span class="schedule__value">Cambridge medicine students</span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">Rate</span>
+            <span class="schedule__value">{rate}/hour</span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">Format</span>
+            <span class="schedule__value">One to one, online</span>
+          </div>
+          <div class="schedule__row">
+            <span class="schedule__label">Booking</span>
+            <span class="schedule__value">WhatsApp {business.phoneDisplay}</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap med-faq">
+      <span class="eyebrow">Answers</span>
+      <FaqBlock faqs={faqs} heading="Questions about medicine interview preparation" level="h2" />
+    </div>
+  </section>
+
+  <section class="section section--petrol">
+    <div class="wrap">
+      <h2>Book a session</h2>
+      <p class="lede" style="color: var(--stone);">
+        There is no online booking. Message {business.phoneDisplay} on WhatsApp with
+        the universities you are interviewing at and your interview dates, and we
+        will find a time that works.
+      </p>
+      <div class="med-actions">
+        <a class="btn btn--primary" href={business.whatsappHref}>Message on WhatsApp</a>
+        <a class="btn btn--ghost" href={`mailto:${business.email}`}>Email {business.email}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .med-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+  }
+
+  .med-body {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 46rem) {
+    .med-body { grid-template-columns: 1.5fr 1fr; }
+  }
+
+  .med-main h2 { margin-top: 2rem; }
+  .med-main h2:first-child { margin-top: 0; }
+  .med-main p { max-width: 46rem; color: var(--muted); }
+
+  .med-faq { max-width: 52rem; }
+</style>

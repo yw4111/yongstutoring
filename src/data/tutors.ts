@@ -53,7 +53,7 @@ export const tutors: Tutor[] = [
   {
     slug: 'ryan',
     name: 'Ryan Varikat',
-    role: 'Science & maths tutor',
+    role: 'Medicine & science tutor',
     subjects: [
       'a-level-biology',
       'a-level-chemistry',
@@ -63,8 +63,8 @@ export const tutors: Tutor[] = [
       'gcse-maths',
     ],
     bio: [
-      'Ryan Varikat is a first year Medicine student at the University of Cambridge. He tutors maths, biology and chemistry, the three subjects he took at A-level, where he achieved A*A*A*.',
-      'He scored in the top decile of the UCAT and held offers from Imperial and other medical schools.',
+      'Ryan Varikat is a first year Medicine student at the University of Cambridge. He tutors maths, biology and chemistry, the three subjects he took at A-level, where he achieved A*A*A*, and offers medical school interview preparation.',
+      'He scored in the top decile of the UCAT and held offers from Imperial and other medical schools, so he can support students preparing for medicine interviews.',
     ],
     highlights: [
       'First year Medicine student, University of Cambridge',
@@ -111,7 +111,7 @@ export const tutors: Tutor[] = [
   {
     slug: 'shria',
     name: 'Shria Gorla',
-    role: 'Science & maths tutor',
+    role: 'Medicine & science tutor',
     subjects: [
       'a-level-maths',
       'a-level-biology',
@@ -121,7 +121,7 @@ export const tutors: Tutor[] = [
       'gcse-chemistry',
     ],
     bio: [
-      'Shria Gorla is a Medicine student at King’s College, University of Cambridge. She tutors maths, biology and chemistry at GCSE and A-level.',
+      'Shria Gorla is a Medicine student at King’s College, University of Cambridge. She tutors maths, biology and chemistry at GCSE and A-level, and offers mock medical school interviews in MMI, panel and Oxbridge formats.',
       'She achieved A*A*A* in Maths, Biology and Chemistry, scored in the top 5% of the UCAT with Band 1 in Situational Judgement, and held Medicine offers from King’s College London and Queen Mary. With three years of tutoring experience, including at the tuition company NFT, she tailors every lesson to the student, using clear explanations, worked examples and timed practice to build understanding, exam technique and confidence.',
     ],
     highlights: [
@@ -130,6 +130,7 @@ export const tutors: Tutor[] = [
       'Top 5% in the UCAT, with Band 1 in Situational Judgement',
       'Medicine offers from King’s College London and Queen Mary',
       'Three years of tutoring experience, including at NFT',
+      'Medical school interview coaching (MMI, panel and Oxbridge)',
     ],
     credentials: {
       university: 'University of Cambridge',

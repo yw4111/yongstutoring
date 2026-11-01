@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { business } from '../../data/business';
 import { withBase } from '../../lib/paths';
 
-const { currencySymbol, advice, mockInterview } = business.rates;
+const { currencySymbol, advice, mockInterview, medicineInterview } = business.rates;
 
 // One entry per course page under /university-applications/.
 const courses = [
@@ -14,6 +14,14 @@ const courses = [
     summary:
       'Personal statement feedback, application advice and mock interviews from a current EFDS student. Oxbridge interview preparation is also available.',
     price: `From ${currencySymbol}${advice}/hr`,
+  },
+  {
+    href: '/university-applications/medicine/',
+    ref: 'Medical school',
+    title: 'Medicine interview preparation',
+    summary:
+      'MMI, panel and Oxbridge style mock interviews with feedback, from current Cambridge medicine students.',
+    price: `${currencySymbol}${medicineInterview}/hr`,
   },
 ];
 ---

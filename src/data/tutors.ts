@@ -34,19 +34,19 @@ export const tutors: Tutor[] = [
     subjects: ['a-level-maths', 'a-level-economics', 'gcse-maths', 'gcse-economics'],
     bio: [
       'Yong Wang is an Economics, Finance and Data Science student at Imperial College London. He tutors maths and economics at GCSE and A-level.',
-      'He achieved A*AAA at A-level and has two years of tutoring experience. He teaches across all exam boards and works one to one online, so lessons fit around each student’s schedule.',
+      'He achieved A*AAA at A-level and has three years of tutoring experience. He teaches across all exam boards and works one to one online, so lessons fit around each student’s schedule.',
     ],
     highlights: [
       'Economics, Finance and Data Science, Imperial College London',
       'A*AAA at A-level',
-      'Two years of tutoring experience',
+      'Three years of tutoring experience',
       'Maths and economics at GCSE and A-level',
     ],
     credentials: {
       university: 'Imperial College London',
       course: 'Economics, Finance and Data Science',
       alevels: 'A*AAA',
-      experienceYears: 2,
+      experienceYears: 3,
     },
     photo: '/tutors/yong.jpg',
   },
@@ -63,11 +63,11 @@ export const tutors: Tutor[] = [
       'gcse-maths',
     ],
     bio: [
-      'Ryan Varikat is a first year Medicine student at the University of Cambridge. He tutors maths, biology and chemistry, the three subjects he took at A-level, where he achieved A*A*A*, and offers medical school interview preparation.',
+      'Ryan Varikat is a second year Medicine student at the University of Cambridge. He tutors maths, biology and chemistry, the three subjects he took at A-level, where he achieved A*A*A*, and offers medical school interview preparation.',
       'He scored in the top decile of the UCAT and held offers from Imperial and other medical schools, so he can support students preparing for medicine interviews.',
     ],
     highlights: [
-      'First year Medicine student, University of Cambridge',
+      'Second year Medicine student, University of Cambridge',
       'A*A*A* in Maths, Biology and Chemistry',
       'Top decile in the UCAT',
       'Offers from Imperial and other medical schools',
